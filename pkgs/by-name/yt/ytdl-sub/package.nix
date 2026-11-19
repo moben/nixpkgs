@@ -1,10 +1,9 @@
 {
   python3Packages,
   fetchFromGitHub,
-  ffmpeg_7,
+  ffmpeg-headless,
   atomicparsley,
   deno,
-  ffmpeg,
   rtmpdump,
   lib,
   versionCheckHook,
@@ -13,14 +12,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ytdl-sub";
-  version = "2026.11.10.post2";
+  version = "2026.11.19";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jmbannon";
     repo = "ytdl-sub";
     tag = finalAttrs.version;
-    hash = "sha256-oAE9sauY7HTYoXCf2Rn+BCTpjQtKzlWn81de7Upl2SM=";
+    hash = "sha256-alvEwIQKKrf6BB6/dxIBA8t3ufpBR2LkDsY7p4YDAlM=";
   };
 
   postPatch = ''
@@ -53,10 +52,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "${lib.makeBinPath [deno atomicparsley rtmpdump]}"
     "--set"
     "YTDL_SUB_FFMPEG_PATH"
-    (lib.getExe' ffmpeg_7 "ffmpeg")
+    (lib.getExe' ffmpeg-headless "ffmpeg")
     "--set"
     "YTDL_SUB_FFPROBE_PATH"
-    (lib.getExe' ffmpeg_7 "ffprobe")
+    (lib.getExe' ffmpeg-headless "ffprobe")
   ];
 
   nativeCheckInputs = [
@@ -66,8 +65,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   env = {
-    YTDL_SUB_FFMPEG_PATH = "${lib.getExe' ffmpeg_7 "ffmpeg"}";
-    YTDL_SUB_FFPROBE_PATH = "${lib.getExe' ffmpeg_7 "ffprobe"}";
+    YTDL_SUB_FFMPEG_PATH = "${lib.getExe' ffmpeg-headless "ffmpeg"}";
+    YTDL_SUB_FFPROBE_PATH = "${lib.getExe' ffmpeg-headless "ffprobe"}";
   };
 
   disabledTests = [
