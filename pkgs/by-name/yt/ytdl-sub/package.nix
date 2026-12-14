@@ -12,14 +12,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ytdl-sub";
-  version = "2026.11.26";
+  version = "2026.12.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jmbannon";
     repo = "ytdl-sub";
     tag = finalAttrs.version;
-    hash = "sha256-95gz2uju0NYs6vHrNGW5cd+PMxUWHVwm8La/kJmaMEQ=";
+    hash = "sha256-mhM+qqKkocgcm4HTI37n3M9lX/kJV7XOeFueVbyqWls=";
   };
 
   postPatch = ''
