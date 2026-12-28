@@ -466,9 +466,6 @@ stdenv.mkDerivation (
 
     patches =
       [ ]
-      # ++ optionals (lib.versionAtLeast version "10.0.1-pre20250828") [
-      #   ./debug.patch
-      # ]
       ++ optionals (lib.versionOlder version "5") [
         (fetchpatch2 {
           name = "rename_iszero";
